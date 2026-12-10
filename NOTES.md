@@ -1,0 +1,3 @@
+1. **Data issues handled:** Raw `data/jobs.json` (325 posts) contained uppercase/alias city variants (`PUNE`, `bangalore`), duplicate listings with `utm_*` tracking params, and mixed experience ranges (`0-2 yrs`, `1-3 years`, `5+ years`).
+2. **Added:** Built the mobile-first **Pehla Kadam** UI (`index.html`, `styles.css`, `app.js`) with client-side deduplication, city normalization, fresher filtering (`minYears <= 1`), newest-first sorting, city dropdown, live title search, and loading/empty/error states.
+3. **Discarded:** No backend server, build bundler, or external JS framework dependencies were included so the static site deploys directly to GitHub Pages, Vercel, or Netlify.

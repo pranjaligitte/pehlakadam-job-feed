@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pehla Kadam — Fresher Job Feed</title>
+    <meta
+      name="description"
+      content="Discover fresher-friendly jobs and internships across India with Pehla Kadam."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand-group">
+          <a href="./" class="brand" aria-label="Pehla Kadam home">
+            <span class="brand-mark" aria-hidden="true">PK</span>
+            <span class="brand-text">
+              <span class="brand-name">Pehla Kadam</span>
+              <span class="brand-tagline">Fresher &amp; early-career opportunities</span>
+            </span>
+          </a>
+        </div>
+        <div class="header-meta" aria-label="Feed scope">
+          <span class="scope-pill">Fresher Eligible · Min 0–1 yr</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <section class="search-panel" aria-label="Filter jobs">
+        <div class="search-panel-header">
+          <h1 class="page-title">Find your first role</h1>
+          <p class="page-subtitle">
+            Curated fresher-eligible listings, deduplicated and sorted newest first.
+          </p>
+        </div>
+
+        <form class="filters-grid" id="filters-form" role="search">
+          <div class="field-group field-search">
+            <label for="search-input" class="field-label">Search role or title</label>
+            <div class="input-wrapper">
+              <svg
+                class="input-icon"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                aria-hidden="true"
+              >
+                <circle cx="9" cy="9" r="6" />
+                <path d="M13.5 13.5L17 17" stroke-linecap="round" />
+              </svg>
+              <input
+                id="search-input"
+                type="search"
+                class="text-input"
+                placeholder="Search role (e.g. Analyst)"
+                autocomplete="off"
+              />
+              <button
+                type="button"
+                id="clear-search-btn"
+                class="clear-input-btn"
+                aria-label="Clear search"
+                hidden
+              >
+                &times;
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group field-city">
+            <label for="city-filter" class="field-label">City</label>
+            <div class="select-wrapper">
+              <select id="city-filter" class="select-input">
+                <option value="">All Cities</option>
+              </select>
+            </div>
+          </div>
+        </form>
+
+        <div class="results-toolbar" id="results-toolbar" hidden>
+          <p class="results-summary" id="results-summary" aria-live="polite"></p>
+          <button type="button" id="clear-filters-btn" class="clear-filters-btn" hidden>
+            Clear filters
+          </button>
+        </div>
+      </section>
+
+      <section aria-label="Job listings">
+        <div id="loading-state" class="state-box" role="status" aria-live="polite">
+          <div class="spinner" aria-hidden="true"></div>
+          <p class="state-title">Loading fresher job feed&hellip;</p>
+          <p class="state-description">Fetching and filtering eligible roles.</p>
+        </div>
+
+        <div id="error-state" class="state-box state-error" role="alert" hidden>
+          <p class="state-title">Unable to load job listings</p>
+          <p class="state-description" id="error-message">
+            Something went wrong while loading the job dataset.
+          </p>
+          <button type="button" id="retry-btn" class="primary-btn">Try again</button>
+        </div>
+
+        <div id="empty-state" class="state-box" hidden>
+          <p class="state-title">No matching fresher roles found</p>
+          <p class="state-description" id="empty-message">
+            Try adjusting your role keyword or selecting All Cities.
+          </p>
+          <button type="button" id="empty-clear-btn" class="primary-btn">Clear filters</button>
+        </div>
+
+        <ul id="job-list" class="job-grid" hidden></ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>Pehla Kadam &middot; Fictional fresher job feed built from local job data.</p>
+      </div>
+    </footer>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
